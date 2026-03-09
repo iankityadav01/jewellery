@@ -1,0 +1,217 @@
+@import 'tailwindcss';
+@config "../tailwind.config.ts";
+:root {
+  /* Light mode - High-end Luxury Palette (HSL values) */
+  --color-background: 40 33% 98%; /* Creamy off-white (#fdfbf7) */
+  --color-foreground: 0 0% 7%; /* Deep soot (#111111) */
+  --color-card: 0 0% 100%;
+  --color-card-foreground: 0 0% 7%;
+  --color-primary: 40 47% 56%; /* Muted Gold (#C5A059) */
+  --color-primary-foreground: 40 33% 98%;
+  --color-secondary: 0 0% 14%; /* Rich Charcoal (#242424) */
+  --color-secondary-foreground: 40 33% 98%;
+  --color-accent: 46 65% 52%; /* Classic Gold (#D4AF37) */
+  --color-accent-foreground: 40 33% 98%;
+  --color-muted: 40 20% 94%;
+  --color-muted-foreground: 0 0% 40%;
+  --color-border: 40 20% 90%;
+  --color-input: 40 20% 94%;
+  --color-ring: 40 47% 56%;
+  --color-destructive: 0 75% 65%;
+  --color-destructive-foreground: 40 33% 98%;
+  --radius-lg: 0.15rem; /* Sharper, elegant corners */
+  --radius-md: 0.1rem;
+  --radius-sm: 0;
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+.dark {
+  /* Dark mode - Rich Warm Black and Champagne */
+  --color-background: 0 5% 4%; /* Warm black (#0B0A0A) */
+  --color-foreground: 0 0% 98%; /* Bright off-white (#FAFAFA) */
+  --color-card: 0 6% 7%; /* Elevated black (#131111) */
+  --color-card-foreground: 0 0% 98%;
+  --color-primary: 40 50% 70%; /* Champagne Gold (#DABA8B) */
+  --color-primary-foreground: 0 5% 4%;
+  --color-secondary: 24 10% 10%; /* Very dark warm gray (#1C1917) */
+  --color-secondary-foreground: 0 0% 98%;
+  --color-accent: 40 47% 56%; /* Muted Gold (#C5A059) */
+  --color-accent-foreground: 0 5% 4%;
+  --color-muted: 0 5% 15%;
+  --color-muted-foreground: 0 0% 65%;
+  --color-border: 0 5% 15%;
+  --color-input: 0 5% 12%;
+  --color-ring: 40 50% 70%;
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--color-border));
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: hsl(var(--color-background));
+    color: hsl(var(--color-foreground));
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 600;
+  }
+
+  h1 {
+    font-size: 3rem;
+  }
+
+  h2 {
+    font-size: 2.25rem;
+  }
+
+  h3 {
+    font-size: 1.875rem;
+  }
+
+  h4 {
+    font-size: 1.25rem;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px hsl(45 100% 50% / 0.5);
+  }
+  50% {
+    box-shadow: 0 0 40px hsl(45 100% 50% / 0.8);
+  }
+}
+
+@layer utilities {
+  .animate-fadeInUp {
+    animation: fadeInUp 0.6s ease-out;
+  }
+
+  .animate-fadeInDown {
+    animation: fadeInDown 0.6s ease-out;
+  }
+
+  .animate-slideInLeft {
+    animation: slideInLeft 0.6s ease-out;
+  }
+
+  .animate-slideInRight {
+    animation: slideInRight 0.6s ease-out;
+  }
+
+  .animate-scaleIn {
+    animation: scaleIn 0.6s ease-out;
+  }
+
+  .animate-shimmer {
+    animation: shimmer 2s ease-in-out infinite;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  .transition-smooth {
+    transition: all 0.3s ease-in-out;
+  }
+
+  .hover-lift {
+    transition: all 0.3s ease-in-out;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-8px);
+  }
+
+  .text-shadow {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .glass-effect {
+    background-color: hsl(var(--color-background) / 0.8);
+    backdrop-filter: blur(12px);
+    border-color: hsl(var(--color-border));
+    border-width: 1px;
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-body {
+    font-family: var(--font-body);
+  }
+}
